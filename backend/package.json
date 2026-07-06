@@ -4,12 +4,13 @@
   "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "server": "tsx src/index.ts",
-    "dev": "tsx --watch src/index.ts"
+    "server": "tsx --env-file=.env src/index.ts",
+    "dev": "tsx --env-file=.env --watch src/index.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",
-    "express": "^5.2.1"
+    "express": "^5.2.1",
+    "mongoose": "^9.7.3"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",

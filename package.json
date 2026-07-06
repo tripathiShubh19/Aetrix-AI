@@ -1,0 +1,11 @@
+{
+  "name": "aetrix",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Aetrix — AI-powered localized marketing engine for Indian businesses.",
+  "scripts": {
+    "dev":         "cd frontend && npm run dev",
+    "server":      "cd backend && npm run server",
+    "install:all": "cd frontend && npm install && cd ../backend && npm install"
+  }
+}
