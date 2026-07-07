@@ -6,32 +6,38 @@ import { Input } from "./components/ui/input";
 import { Button } from "./components/ui/button";
 import { Toaster, toast } from "sonner";
 
-type Lang = "English" | "Hinglish" | "Hindi";
+type Lang = "English" | "Hinglish" | "Hindi" | "Bengali" | "Marathi" | "Telugu" | "Tamil" | "Gujarati" | "Urdu" | "Kannada" | "Odia" | "Malayalam" | "Punjabi";
 
-const PROFILE_PHOTOS = [
-  { id: "photo-1589386417686-0d34b5903d23", name: "Solopreneurs" },
-  { id: "photo-1542190891-2093d38760f2", name: "Startup Founder" },
-  { id: "photo-1627401632925-a4c565d08a80", name: "Startup B" },
-  { id: "photo-1778692258270-bc0e80e975c0", name: "Serviced B." },
-  { id: "photo-1645634623209-5a04c85853c7", name: "Marketing Agencies" },
-  { id: "photo-1695391396401-5fbb4bedafc1", name: "Freelancers" },
-];
+const DEMO_CONTENT: Record<Lang, { msg1: string; msg2: string; banner: string; items: string[] }> = {
+  English:  { msg1: "🎉 Special offer! Flat 30% off on all items today only.", msg2: "Wow! Send me the link 🔗", banner: "365-day marketing plan, ready instantly! 🚀", items: ["🚀 Launch Campaign", "📱 Instagram Post", "💬 WhatsApp Blast", "🎨 Creative Banner"] },
+  Hinglish: { msg1: "🎉 Diwali Special! Flat 30% off on all combos today only.", msg2: "Wow! Share the address 📍", banner: "365 din ka content ready ho gaya! 🚀", items: ["🪔 Diwali Campaign", "📱 Instagram Post", "💬 WhatsApp Blast", "🎨 Creative Banner"] },
+  Hindi:    { msg1: "🎉 दिवाली स्पेशल! आज सभी आइटम पर 30% की छूट पाएं।", msg2: "वाह! लिंक भेजें 🔗", banner: "365 दिन का कंटेंट, अभी तैयार! 🚀", items: ["🪔 दिवाली अभियान", "📱 इंस्टाग्राम पोस्ट", "💬 व्हाट्सएप ब्लास्ट", "🎨 क्रिएटिव बैनर"] },
+  Bengali:  { msg1: "🎉 পুজো স্পেশাল! আজ সব আইটেমে ৩০% ছাড়।", msg2: "দারুণ! লিংকটা দিন 🔗", banner: "৩৬৫ দিনের কন্টেন্ট, এখনই প্রস্তুত! 🚀", items: ["🌸 পুজো ক্যাম্পেইন", "📱 ইনস্টাগ্রাম পোস্ট", "💬 হোয়াটসঅ্যাপ ব্লাস্ট", "🎨 ক্রিয়েটিভ ব্যানার"] },
+  Marathi:  { msg1: "🎉 गणेशोत्सव स्पेशल! आज सर्व वस्तूंवर ३०% सूट.", msg2: "अरे वा! लिंक द्या 🔗", banner: "३६५ दिवसांचा कंटेंट, आत्ताच तयार! 🚀", items: ["🌺 गणेशोत्सव मोहीम", "📱 इन्स्टाग्राम पोस्ट", "💬 व्हाट्सअॅप ब्लास्ट", "🎨 क्रिएटिव बॅनर"] },
+  Telugu:   { msg1: "🎉 ఉగాది స్పెషల్! ఈరోజు అన్ని వస్తువులపై 30% తగ్గింపు.", msg2: "అద్భుతం! లింక్ పంపండి 🔗", banner: "365 రోజుల కంటెంట్, ఇప్పుడే రెడీ! 🚀", items: ["🌼 ఉగాది ప్రచారం", "📱 ఇన్‌స్టాగ్రామ్ పోస్ట్", "💬 వాట్సాప్ బ్లాస్ట్", "🎨 క్రియేటివ్ బ్యానర్"] },
+  Tamil:    { msg1: "🎉 பொங்கல் ஸ்பெஷல்! இன்று அனைத்திலும் 30% தள்ளுபடி.", msg2: "அருமை! லிங்க் அனுப்புங்கள் 🔗", banner: "365 நாள் கன்டென்ட், இப்போதே ரெடி! 🚀", items: ["🌷 பொங்கல் பிரசாரம்", "📱 இன்ஸ்டாகிராம் பதிவு", "💬 வாட்ஸ்அப் ப்ளாஸ்ட்", "🎨 கிரியேட்டிவ் பேனர்"] },
+  Gujarati: { msg1: "🎉 નવરાત્રી સ્પેશ્યલ! આજે બધા આઇટમ પર ૩૦% છૂટ.", msg2: "વાહ! લિંક મોકલો 🔗", banner: "૩૬૫ દિવસનો કોન્ટેન્ટ, અત્યારે તૈયાર! 🚀", items: ["🌻 નવરાત્રી ઝુંબેશ", "📱 ઇન્સ્ટાગ્રામ પોસ્ટ", "💬 વ્હોટ્સએપ બ્લાસ્ટ", "🎨 ક્રિએટિવ બૅનર"] },
+  Urdu:     { msg1: "🎉 عید اسپیشل! آج تمام اشیاء پر 30% چھوٹ.", msg2: "واہ! لنک بھیجیں 🔗", banner: "365 دن کا کنٹینٹ، ابھی تیار! 🚀", items: ["🌙 عید مہم", "📱 انسٹاگرام پوسٹ", "💬 واٹس ایپ بلاسٹ", "🎨 کریٹیو بینر"] },
+  Kannada:  { msg1: "🎉 ಯುಗಾದಿ ಸ್ಪೆಷಲ್! ಇಂದು ಎಲ್ಲಾ ವಸ್ತುಗಳ ಮೇಲೆ 30% ರಿಯಾಯಿತಿ.", msg2: "ಅದ್ಭುತ! ಲಿಂಕ್ ಕಳುಹಿಸಿ 🔗", banner: "365 ದಿನಗಳ ಕಂಟೆಂಟ್, ಈಗಲೇ ರೆಡಿ! 🚀", items: ["🌿 ಯುಗಾದಿ ಪ್ರಚಾರ", "📱 ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಪೋಸ್ಟ್", "💬 ವಾಟ್ಸ್ಯಾಪ್ ಬ್ಲಾಸ್ಟ್", "🎨 ಕ್ರಿಯೇಟಿವ್ ಬ್ಯಾನರ್"] },
+  Odia:     { msg1: "🎉 ଦୁର୍ଗାପୂଜା ସ୍ପେଶ୍ୟାଲ! ଆଜି ସବୁ ଜିନିଷ ଉପରେ ୩୦% ଛାଡ଼.", msg2: "ଅଦ୍ଭୁତ! ଲିଙ୍କ ପଠାନ୍ତୁ 🔗", banner: "୩୬୫ ଦିନର କଣ୍ଟେଣ୍ଟ, ଏବେ ପ୍ରସ୍ତୁତ! 🚀", items: ["🌸 ପୂଜା ପ୍ରଚାର", "📱 ଇନ୍ସ୍ଟାଗ୍ରାମ ପୋଷ୍ଟ", "💬 ହ୍ୱାଟ୍ସଆପ ବ୍ଲାସ୍ଟ", "🎨 ବ୍ୟାନର"] },
+  Malayalam:{ msg1: "🎉 ഓണം സ്പെഷ്യൽ! ഇന്ന് എല്ലാ ഇനങ്ങളിലും 30% കിഴിവ്.", msg2: "അടിപൊളി! ലിങ്ക് അയക്കൂ 🔗", banner: "365 ദിവസത്തെ കണ്ടൻ്റ്, ഇപ്പോൾ തയ്യാർ! 🚀", items: ["🌴 ഓണം പ്രചാരണം", "📱 ഇൻസ്റ്റഗ്രാം പോസ്റ്റ്", "💬 വാട്ട്സ്ആപ്പ് ബ്ലാസ്റ്റ്", "🎨 ക്രിയേറ്റീവ് ബാനർ"] },
+  Punjabi:  { msg1: "🎉 ਵਿਸਾਖੀ ਸਪੈਸ਼ਲ! ਅੱਜ ਸਾਰੀਆਂ ਚੀਜ਼ਾਂ 'ਤੇ 30% ਛੋਟ.", msg2: "ਵਾਹ! ਲਿੰਕ ਭੇਜੋ 🔗", banner: "365 ਦਿਨਾਂ ਦਾ ਕੰਟੈਂਟ, ਹੁਣੇ ਤਿਆਰ! 🚀", items: ["🎪 ਵਿਸਾਖੀ ਮੁਹਿੰਮ", "📱 ਇੰਸਟਾਗ੍ਰਾਮ ਪੋਸਟ", "💬 ਵਹਾਟਸਐਪ ਬਲਾਸਟ", "🎨 ਕ੍ਰਿਏਟਿਵ ਬੈਨਰ"] },
+};
+
+
 
 const TESTIMONIALS = [
   {
-    id: "photo-1589386417686-0d34b5903d23",
     name: "Rohan Sharma",
     handle: "@rohan_india",
     text: "I am unable to open a platform where everything is so simple to use. I was able to create a whole month of WhatsApp campaigns for my restaurant in just 2 minutes.",
   },
   {
-    id: "photo-1627401632925-a4c565d08a80",
     name: "Priya Kapoor",
     handle: "@priyak_founder",
     text: "Your platform makes creating Hinglish content so natural. Our customers actually engage with posts — something no other tool could achieve for Tier 2 cities.",
   },
   {
-    id: "photo-1778692258270-bc0e80e975c0",
     name: "Aditya Mehta",
     handle: "@aditya_ceo",
     text: "AIBharat has replaced our entire 3-person content team. The smart memory knows our brand voice so well, it feels like a real team member who never forgets.",
@@ -49,9 +55,6 @@ const AUDIENCE_TAGS = [
   "Restaurants",
 ];
 
-function unsplash(id: string, w = 80, h = 80) {
-  return `https://images.unsplash.com/${id}?w=${w}&h=${h}&fit=crop&crop=face&auto=format&q=80`;
-}
 
 /* ── Reusable glass card ── */
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
@@ -278,41 +281,12 @@ export default function App() {
             </span>
           </div>
 
-          {/* Language selector */}
-          <div style={{ display: "flex", alignItems: "center", gap: 4, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: 999, padding: "4px 6px" }}>
-            {(["English", "Hinglish", "Hindi"] as Lang[]).map((l) => (
-              <button
-                key={l}
-                onClick={() => setLang(l)}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "6px 14px",
-                  borderRadius: 999,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  border: "none",
-                  transition: "all 0.15s",
-                  background: lang === l ? "linear-gradient(135deg,#1D4ED8,#3B82F6)" : "transparent",
-                  color: lang === l ? "#fff" : "#475569",
-                  boxShadow: lang === l ? "0 0 14px rgba(59,130,246,0.3)" : "none",
-                }}
-              >
-                <span
-                  style={{
-                    width: 7,
-                    height: 7,
-                    borderRadius: "50%",
-                    border: `2px solid ${lang === l ? "rgba(255,255,255,0.6)" : "#334155"}`,
-                    background: lang === l ? "rgba(255,255,255,0.4)" : "transparent",
-                    flexShrink: 0,
-                  }}
-                />
-                {l}
-              </button>
-            ))}
+          {/* In your own language label */}
+          <div style={{ display: "flex", alignItems: "center", gap: 8, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: 999, padding: "7px 18px" }}>
+            <span style={{ fontSize: 16 }}>🌐</span>
+            <span style={{ fontSize: 13, fontWeight: 600, color: "#94A3B8", letterSpacing: "0.01em" }}>
+              In your own language
+            </span>
           </div>
 
           {/* CTA */}
@@ -434,6 +408,16 @@ export default function App() {
                   <option value="Hinglish">Hinglish</option>
                   <option value="English">English</option>
                   <option value="Hindi">Hindi</option>
+                  <option value="Bengali">Bengali</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Gujarati">Gujarati</option>
+                  <option value="Urdu">Urdu</option>
+                  <option value="Kannada">Kannada</option>
+                  <option value="Odia">Odia</option>
+                  <option value="Malayalam">Malayalam</option>
+                  <option value="Punjabi">Punjabi</option>
                 </select>
               </div>
             </div>
@@ -515,9 +499,38 @@ export default function App() {
         </div>
 
         {/* RIGHT: phone mockup */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "center" }}>
-          <div style={{ position: "relative" }}>
-            <div style={{ position: "absolute", inset: -40, borderRadius: "50%", background: "radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%)", filter: "blur(30px)" }} />
+        <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
+          <div style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
+
+            {/* Language switcher — commented out
+            <div style={{ textAlign: "center" }}>
+              <p style={{ fontSize: 10, fontWeight: 700, color: "#334155", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 8 }}>Try in your language</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, justifyContent: "center", maxWidth: 280 }}>
+                {(["English", "Hinglish", "Hindi", "Bengali", "Marathi", "Telugu", "Tamil", "Gujarati", "Urdu", "Kannada", "Odia", "Malayalam", "Punjabi"] as Lang[]).map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => setLang(l)}
+                    style={{
+                      padding: "4px 10px",
+                      borderRadius: 999,
+                      fontSize: 10,
+                      fontWeight: 600,
+                      cursor: "pointer",
+                      border: lang === l ? "none" : "1px solid rgba(255,255,255,0.08)",
+                      background: lang === l ? "linear-gradient(135deg,#1D4ED8,#3B82F6)" : "rgba(255,255,255,0.03)",
+                      color: lang === l ? "#fff" : "#475569",
+                      transition: "all 0.15s",
+                      boxShadow: lang === l ? "0 0 10px rgba(59,130,246,0.4)" : "none",
+                    }}
+                  >
+                    {l}
+                  </button>
+                ))}
+              </div>
+            </div>
+            */}
+
+            <div style={{ position: "absolute", inset: -40, top: 60, borderRadius: "50%", background: "radial-gradient(circle, rgba(37,99,235,0.18) 0%, transparent 70%)", filter: "blur(30px)", pointerEvents: "none" }} />
             {/* Phone */}
             <div
               style={{
@@ -622,14 +635,14 @@ export default function App() {
                   <>
                     <div>
                       <div style={{ maxWidth: "78%", background: "rgba(37,99,235,0.22)", borderRadius: "16px 16px 16px 4px", padding: "9px 12px", fontSize: 10, color: "#CBD5E1", lineHeight: 1.6 }}>
-                        🎉 Diwali Special! Flat 30% off on all combos today only.
+                        {DEMO_CONTENT[lang].msg1}
                       </div>
                       <p style={{ fontSize: 8, color: "#1E3A5F", marginTop: 3, paddingLeft: 4 }}>9:41 AM</p>
                     </div>
 
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
                       <div style={{ maxWidth: "72%", background: "rgba(22,163,74,0.25)", borderRadius: "16px 16px 4px 16px", padding: "9px 12px", fontSize: 10, color: "#CBD5E1", lineHeight: 1.6 }}>
-                        Wow! Share the address 📍
+                        {DEMO_CONTENT[lang].msg2}
                       </div>
                       <p style={{ fontSize: 8, color: "#1E3A5F", marginTop: 3, paddingRight: 4 }}>9:42 AM ✓✓</p>
                     </div>
@@ -640,7 +653,7 @@ export default function App() {
                         <div style={{ width: 6, height: 6, borderRadius: "50%", background: "#3B82F6" }} />
                         <span style={{ fontSize: 9, fontWeight: 700, color: "#3B82F6" }}>Aetrix Generated</span>
                       </div>
-                      {["🪔 Diwali Campaign", "📱 Instagram Post", "💬 WhatsApp Blast", "🎨 Creative Banner"].map((item) => (
+                      {DEMO_CONTENT[lang].items.map((item) => (
                         <div key={item} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
                           <CheckCircle2 size={8} color="#22C55E" />
                           <span style={{ fontSize: 9, color: "#475569" }}>{item}</span>
@@ -650,7 +663,7 @@ export default function App() {
 
                     <div>
                       <div style={{ maxWidth: "80%", background: "rgba(37,99,235,0.22)", borderRadius: "16px 16px 16px 4px", padding: "9px 12px", fontSize: 10, color: "#CBD5E1", lineHeight: 1.6 }}>
-                        365 din ka content ready ho gaya! 🚀
+                        {DEMO_CONTENT[lang].banner}
                       </div>
                     </div>
                   </>
@@ -808,21 +821,6 @@ export default function App() {
             ))}
           </div>
 
-          {/* Profile grid */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(6,1fr)", gap: 20 }}>
-            {PROFILE_PHOTOS.map((p) => (
-              <div key={p.id} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
-                <div style={{ width: 60, height: 60, borderRadius: 16, overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", background: "#0F172A" }}>
-                  <img
-                    src={unsplash(p.id, 120, 120)}
-                    alt={p.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                </div>
-                <p style={{ fontSize: 11, color: "#334155", textAlign: "center", margin: 0, fontWeight: 500 }}>{p.name}</p>
-              </div>
-            ))}
-          </div>
         </Card>
       </section>
 
@@ -842,8 +840,13 @@ export default function App() {
                 &ldquo;{t.text}&rdquo;
               </p>
               <div style={{ display: "flex", alignItems: "center", gap: 12, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.05)" }}>
-                <div style={{ width: 38, height: 38, borderRadius: "50%", overflow: "hidden", border: "1px solid rgba(255,255,255,0.08)", background: "#0F172A", flexShrink: 0 }}>
-                  <img src={unsplash(t.id, 80, 80)} alt={t.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <div style={{
+                  width: 38, height: 38, borderRadius: "50%", flexShrink: 0,
+                  background: `linear-gradient(135deg, #1D4ED8, #7C3AED)`,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: 15, fontWeight: 800, color: "#fff",
+                }}>
+                  {t.name.charAt(0)}
                 </div>
                 <div>
                   <p style={{ fontSize: 13, fontWeight: 700, color: "#E2E8F0", margin: 0 }}>{t.name}</p>
@@ -1012,6 +1015,16 @@ export default function App() {
                   <option value="Hinglish">Hinglish</option>
                   <option value="English">English</option>
                   <option value="Hindi">Hindi</option>
+                  <option value="Bengali">Bengali</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Gujarati">Gujarati</option>
+                  <option value="Urdu">Urdu</option>
+                  <option value="Kannada">Kannada</option>
+                  <option value="Odia">Odia</option>
+                  <option value="Malayalam">Malayalam</option>
+                  <option value="Punjabi">Punjabi</option>
                 </select>
               </div>
             </div>

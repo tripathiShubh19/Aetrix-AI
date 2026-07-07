@@ -41,6 +41,16 @@ const LANG_COLORS: Record<string, string> = {
   English: "#3B82F6",
   Hinglish: "#F59E0B",
   Hindi: "#22C55E",
+  Bengali: "#EC4899",
+  Marathi: "#F97316",
+  Telugu: "#06B6D4",
+  Tamil: "#8B5CF6",
+  Gujarati: "#EAB308",
+  Urdu: "#14B8A6",
+  Kannada: "#A855F7",
+  Odia: "#F43F5E",
+  Malayalam: "#10B981",
+  Punjabi: "#6366F1",
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────

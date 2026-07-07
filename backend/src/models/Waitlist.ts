@@ -34,7 +34,7 @@ const WaitlistSchema = new Schema<IWaitlist>(
     },
     language: {
       type: String,
-      enum: ['English', 'Hinglish', 'Hindi'],
+      enum: ['English', 'Hinglish', 'Hindi', 'Bengali', 'Marathi', 'Telugu', 'Tamil', 'Gujarati', 'Urdu', 'Kannada', 'Odia', 'Malayalam', 'Punjabi'],
       default: 'English',
     },
   },

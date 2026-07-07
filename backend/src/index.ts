@@ -79,7 +79,7 @@ app.post('/api/campaign/generate', async (req, res) => {
     return res.status(400).json({ error: 'Business name is required to generate campaigns.' });
   }
 
-  const lang = (language as 'English' | 'Hinglish' | 'Hindi') || 'English';
+  const lang = (language as 'English' | 'Hinglish' | 'Hindi' | 'Bengali' | 'Marathi' | 'Telugu' | 'Tamil' | 'Gujarati' | 'Urdu' | 'Kannada' | 'Odia' | 'Malayalam' | 'Punjabi') || 'English';
   const type = businessType || 'Small Business';
   const desc = description || 'General services';
 
@@ -98,14 +98,66 @@ app.post('/api/campaign/generate', async (req, res) => {
   } else if (lang === 'Hindi') {
     campaignTitle = `🪔 ${businessName} उत्सव अभियान`;
     instagramPost = `शुभकामनाएँ! 🎉\n\n${businessName} लाया है आपके लिए एक शानदार और अनोखा अनुभव। आपके रोज़मर्रा के काम को और भी आसान बनाने के लिए हम हमेशा तत्पर हैं।\n\n✨ हमारी विशेषताएँ:\n👉 पूरी तरह से स्थानीय और विश्वसनीय\n👉 उच्च गुणवत्ता और उत्तम सेवा\n\nआज ही संपर्क करें और पाएँ विशेष छूट! बायो में दिए गए लिंक पर क्लिक करें। 🔗\n\n#${businessName.replace(/\s+/g, '')} #स्वदेशीविपणन #स्थानीयव्यवसाय #भारतमार्केटिंग`;
-    whatsappBlast = `*विशेष संदेश: ${businessName}* 🪔\n\nनमस्कार! ${businessName} के साथ अपने व्यवसाय को नई ऊँचाइयों पर ले जाएँ। \n\nकेवल आज के लिए: *पाएँ २०% की विशेष छूट*! 🎁\n\n👉 *अभी ऑर्डर करें:* https://wa.me/919999999999?text=Namaste-${businessName}\n\nकूपन कोड *UTSAV20* का उपयोग करें। समय सीमित है! ⏳`;
-    bannerCopy = `स्थानीय भाषा में सशक्त विज्ञापन, अब ${businessName} के साथ! 🎨`;
+    whatsappBlast = `*বিশেষ বার্তা: ${businessName}* 🪔\n\nনমস্কার! ${businessName} এর সাথে আপনার ব্যবসাকে নতুন উচ্চতায় নিয়ে যান।\n\nকেবল আজকের জন্য: *২০% বিশেষ ছাড় পান*! 🎁\n\n👉 *এখনই অর্ডার করুন:* https://wa.me/919999999999?text=Namaste-${businessName}\n\nকুপন কোড *UTSAV20* ব্যবহার করুন। সময় সীমিত! ⏳`;
+    bannerCopy = `স্থানীয় ভাষায় শক্তিশালী বিজ্ঞাপন, এখন ${businessName} এর সাথে! 🎨`;
+  } else if (lang === 'Bengali') {
+    campaignTitle = `🌸 ${businessName} উৎসব প্রচারণা`;
+    instagramPost = `শুভেচ্ছা! 🎉\n\n${businessName} নিয়ে এসেছে আপনার জন্য এক অসাধারণ অভিজ্ঞতা। আপনার দৈনন্দিন জীবনকে আরও সহজ করে তুলতে আমরা সর্বদা প্রস্তুত।\n\n✨ আমাদের বিশেষত্ব:\n👉 সম্পূর্ণ স্থানীয় ও বিশ্বস্ত\n👉 উচ্চমানের পরিষেবা\n\nআজই যোগাযোগ করুন এবং বিশেষ ছাড় পান! বায়োতে লিঙ্ক দেখুন। 🔗\n\n#${businessName.replace(/\s+/g, '')} #বাংলাব্যবসা #স্থানীয়বিপণন #ভারতমার্কেটিং`;
+    whatsappBlast = `*${businessName} থেকে বিশেষ বার্তা* 🌸\n\nনমস্কার! ${businessName}-এর সাথে আপনার ব্যবসাকে এগিয়ে নিয়ে যান।\n\nআজকের জন্য বিশেষ: *২০% ছাড়* পান! 🎁\n\n👉 *এখনই অর্ডার:* https://wa.me/919999999999?text=Hello-${businessName}\n\nকোড *BANGLA20* ব্যবহার করুন। আজই শেষ! ⏳`;
+    bannerCopy = `${businessName} — বাংলায় আপনার ব্যবসার সেরা সঙ্গী! 🎨`;
+  } else if (lang === 'Marathi') {
+    campaignTitle = `🌺 ${businessName} उत्सव मोहीम`;
+    instagramPost = `शुभेच्छा! 🎉\n\n${businessName} आपल्यासाठी घेऊन आले आहे एक अद्भुत अनुभव। आपल्या दैनंदिन जीवनाला अधिक सोपे करण्यासाठी आम्ही नेहमी तत्पर आहोत।\n\n✨ आमची वैशिष्ट्ये:\n👉 पूर्णपणे स्थानिक आणि विश्वासार्ह\n👉 उच्च गुणवत्ता आणि उत्कृष्ट सेवा\n\nआजच संपर्क करा आणि विशेष सूट मिळवा! बायोमध्ये लिंक पाहा. 🔗\n\n#${businessName.replace(/\s+/g, '')} #मराठीव्यवसाय #स्थानिकविपणन #महाराष्ट्रमार्केटिंग`;
+    whatsappBlast = `*${businessName} कडून खास संदेश* 🌺\n\nनमस्कार! ${businessName}-सोबत आपला व्यवसाय नव्या उंचीवर न्या.\n\nआजच: *२०% विशेष सूट* मिळवा! 🎁\n\n👉 *आत्ताच ऑर्डर करा:* https://wa.me/919999999999?text=Namaskar-${businessName}\n\nकोड *MARATHI20* वापरा. मर्यादित वेळ! ⏳`;
+    bannerCopy = `${businessName} — मराठीत तुमच्या व्यवसायाचा सर्वोत्तम साथीदार! 🎨`;
+  } else if (lang === 'Telugu') {
+    campaignTitle = `🌼 ${businessName} ఉత్సవ ప్రచారం`;
+    instagramPost = `శుభాకాంక్షలు! 🎉\n\n${businessName} మీకోసం తీసుకొచ్చింది ఒక అద్భుతమైన అనుభవం. మీ రోజువారీ జీవితాన్ని మరింత సులభంగా చేయడానికి మేము సదా సిద్ధంగా ఉన్నాము.\n\n✨ మా ప్రత్యేకతలు:\n👉 పూర్తిగా స్థానిక మరియు నమ్మకమైన\n👉 అత్యుత్తమ నాణ్యత మరియు సేవ\n\nఈరోజే సంప్రదించండి మరియు ప్రత్యేక తగ్గింపు పొందండి! బయో లో లింక్ చూడండి. 🔗\n\n#${businessName.replace(/\s+/g, '')} #తెలుగువ్యాపారం #స్థానికమార్కెటింగ్`;
+    whatsappBlast = `*${businessName} నుండి ప్రత్యేక సందేశం* 🌼\n\nనమస్కారం! ${businessName}తో మీ వ్యాపారాన్ని కొత్త శిఖరాలకు తీసుకెళ్ళండి.\n\nఈరోజు: *20% ప్రత్యేక తగ్గింపు* పొందండి! 🎁\n\n👉 *ఇప్పుడే ఆర్డర్:* https://wa.me/919999999999?text=Namaskaram-${businessName}\n\nకోడ్ *TELUGU20* వాడండి. సమయం పరిమితం! ⏳`;
+    bannerCopy = `${businessName} — తెలుగులో మీ వ్యాపారానికి అత్యుత్తమ సహాయకుడు! 🎨`;
+  } else if (lang === 'Tamil') {
+    campaignTitle = `🌷 ${businessName} திருவிழா பிரசாரம்`;
+    instagramPost = `வணக்கம்! 🎉\n\n${businessName} உங்களுக்காக கொண்டு வந்துள்ளது ஒரு அற்புதமான அனுபவம். உங்கள் அன்றாட வாழ்க்கையை மேலும் எளிதாக்க நாங்கள் எப்போதும் தயாராக இருக்கிறோம்.\n\n✨ எங்கள் சிறப்பம்சங்கள்:\n👉 முழுமையாக உள்ளூர் மற்றும் நம்பகமான\n👉 உயர்தர சேவை\n\nஇன்றே தொடர்பு கொள்ளுங்கள் மற்றும் சிறப்பு தள்ளுபடி பெறுங்கள்! பயோவில் இணைப்பை பாருங்கள். 🔗\n\n#${businessName.replace(/\s+/g, '')} #தமிழ்வணிகம் #உள்ளூர்சந்தைப்படுத்தல்`;
+    whatsappBlast = `*${businessName} இலிருந்து சிறப்பு செய்தி* 🌷\n\nவணக்கம்! ${businessName}உடன் உங்கள் வணிகத்தை புதிய உயரங்களுக்கு கொண்டு செல்லுங்கள்.\n\nஇன்று மட்டும்: *20% சிறப்பு தள்ளுபடி*! 🎁\n\n👉 *இப்போதே ஆர்டர்:* https://wa.me/919999999999?text=Vanakkam-${businessName}\n\nகோட் *TAMIL20* பயன்படுத்துங்கள். நேரம் குறைவு! ⏳`;
+    bannerCopy = `${businessName} — தமிழில் உங்கள் வணிகத்தின் சிறந்த தோழன்! 🎨`;
+  } else if (lang === 'Gujarati') {
+    campaignTitle = `🌻 ${businessName} ઉત્સવ ઝુંબેશ`;
+    instagramPost = `શુભેચ્છા! 🎉\n\n${businessName} આપ માટે લઈ આવ્યું છે એક અદ્ભુત અનુભવ. આપના રોજિંદા જીવનને વધુ સહેલું બનાવવા માટે અમે સદૈવ તૈયાર છીએ.\n\n✨ અમારી વિશેષતા:\n👉 સંપૂર્ણ સ્થાનિક અને વિશ્વાસપાત્ર\n👉 ઉચ્ચ ગુણવત્તા અને ઉત્તમ સેવા\n\nઆજે જ સંપર્ક કરો અને ખાસ છૂટ મેળવો! બાયોમાં લિંક જુઓ. 🔗\n\n#${businessName.replace(/\s+/g, '')} #ગુજરાતીવ્યવસાય #સ્થાનિકકળ`;
+    whatsappBlast = `*${businessName} તરફથી ખાસ સંદેશ* 🌻\n\nનમસ્કાર! ${businessName} સાથે આપના વ્યવસાયને નવી ઊંચાઈ પર લઈ જાઓ.\n\nઆજ માટે: *૨૦% ખાસ છૂટ* મેળવો! 🎁\n\n👉 *અત્યારે ઓર્ડર:* https://wa.me/919999999999?text=Namaskar-${businessName}\n\nકોડ *GUJJU20* વાપરો. સમય મર્યાદિત! ⏳`;
+    bannerCopy = `${businessName} — ગુજરાતીમાં આપના વ્યવસાયનો સૌથી સારો સાથી! 🎨`;
+  } else if (lang === 'Urdu') {
+    campaignTitle = `🌙 ${businessName} تہوار مہم`;
+    instagramPost = `السلام علیکم! 🎉\n\n${businessName} آپ کے لیے لایا ہے ایک شاندار تجربہ۔ آپ کی روزمرہ زندگی کو آسان بنانے کے لیے ہم ہمیشہ تیار ہیں۔\n\n✨ ہماری خصوصیات:\n👉 مکمل مقامی اور قابل اعتماد\n👉 اعلی معیار اور بہترین خدمت\n\nآج ہی رابطہ کریں اور خصوصی چھوٹ حاصل کریں! بائیو میں لنک دیکھیں۔ 🔗\n\n#${businessName.replace(/\s+/g, '')} #اردوکاروبار #مقامیمارکیٹنگ`;
+    whatsappBlast = `*${businessName} کی جانب سے خصوصی پیغام* 🌙\n\nآداب! ${businessName} کے ساتھ اپنے کاروبار کو نئی بلندیوں پر لے جائیں۔\n\nصرف آج: *20% خصوصی چھوٹ* حاصل کریں! 🎁\n\n👉 *ابھی آرڈر:* https://wa.me/919999999999?text=Adaab-${businessName}\n\nکوڈ *URDU20* استعمال کریں۔ وقت محدود ہے! ⏳`;
+    bannerCopy = `${businessName} — اردو میں آپ کے کاروبار کا بہترین ساتھی! 🎨`;
+  } else if (lang === 'Kannada') {
+    campaignTitle = `🌿 ${businessName} ಉತ್ಸವ ಪ್ರಚಾರ`;
+    instagramPost = `ನಮಸ್ಕಾರ! 🎉\n\n${businessName} ನಿಮಗಾಗಿ ತಂದಿದೆ ಒಂದು ಅದ್ಭುತ ಅನುಭವ. ನಿಮ್ಮ ದೈನಂದಿನ ಜೀವನವನ್ನು ಇನ್ನಷ್ಟು ಸುಲಭವಾಗಿಸಲು ನಾವು ಸದಾ ಸಿದ್ಧ.\n\n✨ ನಮ್ಮ ವಿಶೇಷತೆಗಳು:\n👉 ಸಂಪೂರ್ಣ ಸ್ಥಳೀಯ ಮತ್ತು ವಿಶ್ವಾಸಾರ್ಹ\n👉 ಉತ್ತಮ ಗುಣಮಟ್ಟ ಮತ್ತು ಸೇವೆ\n\nಇಂದೇ ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ವಿಶೇಷ ರಿಯಾಯಿತಿ ಪಡೆಯಿರಿ! ಬಯೋದಲ್ಲಿ ಲಿಂಕ್ ನೋಡಿ. 🔗\n\n#${businessName.replace(/\s+/g, '')} #ಕನ್ನಡವ್ಯಾಪಾರ #ಸ್ಥಳೀಯಮಾರ್ಕೆಟಿಂಗ್`;
+    whatsappBlast = `*${businessName} ನಿಂದ ವಿಶೇಷ ಸಂದೇಶ* 🌿\n\nನಮಸ್ಕಾರ! ${businessName}ನೊಂದಿಗೆ ನಿಮ್ಮ ವ್ಯಾಪಾರವನ್ನು ಹೊಸ ಎತ್ತರಕ್ಕೆ ತೆಗೆದುಕೊಳ್ಳಿ.\n\nಇಂದು: *20% ವಿಶೇಷ ರಿಯಾಯಿತಿ* ಪಡೆಯಿರಿ! 🎁\n\n👉 *ಈಗಲೇ ಆರ್ಡರ್:* https://wa.me/919999999999?text=Namaskara-${businessName}\n\nಕೋಡ್ *KANNADA20* ಬಳಸಿ. ಸಮಯ ಸೀಮಿತ! ⏳`;
+    bannerCopy = `${businessName} — ಕನ್ನಡದಲ್ಲಿ ನಿಮ್ಮ ವ್ಯಾಪಾರದ ಅತ್ಯುತ್ತಮ ಸಂಗಾತಿ! 🎨`;
+  } else if (lang === 'Odia') {
+    campaignTitle = `🌸 ${businessName} ଉତ୍ସବ ପ୍ରଚାର`;
+    instagramPost = `ନମସ୍କାର! 🎉\n\n${businessName} ଆପଣଙ୍କ ପାଇଁ ନେଇ ଆସିଛି ଏକ ଅଦ୍ଭୁତ ଅଭିଜ୍ଞତା। ଆପଣଙ୍କ ଦୈନନ୍ଦିନ ଜୀବନକୁ ଆହୁରି ସହଜ କରିବା ପାଇଁ ଆମେ ସର୍ବଦା ପ୍ରସ୍ତୁତ।\n\n✨ ଆମର ବିଶେଷତ୍ୱ:\n👉 ସମ୍ପୂର୍ଣ ସ୍ଥାନୀୟ ଏବଂ ବିଶ୍ୱସ୍ତ\n👉 ଉଚ୍ଚ ଗୁଣ ଏବଂ ଉତ୍ତମ ସେବା\n\nଆଜି ଯୋଗାଯୋଗ କରନ୍ତୁ! 🔗\n\n#${businessName.replace(/\s+/g, '')} #ଓଡ଼ିଆବ୍ୟବସାୟ #ସ୍ଥାନୀୟମାର୍କେଟିଂ`;
+    whatsappBlast = `*${businessName} ଠାରୁ ବିଶେଷ ବାର୍ତ୍ତା* 🌸\n\nନମସ୍କାର! ${businessName} ସହ ଆପଣଙ୍କ ବ୍ୟବସାୟ ନୂଆ ଉଚ୍ଚତାରେ ନ୍ୟା।\n\nଆଜି: *20% ବିଶେଷ ଛାଡ଼* ପାଆନ୍ତୁ! 🎁\n\nକୋଡ: *ODIA20* ⏳`;
+    bannerCopy = `${businessName} — ଓଡ଼ିଆରେ ଆପଣଙ୍କ ବ୍ୟବସାୟର ସର୍ବୋତ୍ତମ ସାଥୀ! 🎨`;
+  } else if (lang === 'Malayalam') {
+    campaignTitle = `🌴 ${businessName} ഉത്സവ പ്രചാരണം`;
+    instagramPost = `നമസ്കാരം! 🎉\n\n${businessName} നിങ്ങൾക്കായി കൊണ്ടുവന്നിരിക്കുന്നു ഒരു അദ്ഭുതകരമായ അനുഭവം. നിങ്ങളുടെ ദൈനംദിന ജീവിതം കൂടുതൽ എളുപ്പമാക്കാൻ ഞങ്ങൾ എപ്പോഴും തയ്യാർ.\n\n✨ ഞങ്ങളുടെ പ്രത്യേകതകൾ:\n👉 പൂർണ്ണ ഭൗദ്ദേശിക, വിശ്വസ്ത\n👉 ഉയർന്ന ഗുണനിലവാരം\n\nഇന്നുതന്നെ ബന്ധപ്പെടൂ! 🔗\n\n#${businessName.replace(/\s+/g, '')} #മലയാളംബിസിനസ്സ് #പ്രാദേശികമാർക്കറ്റിംഗ്`;
+    whatsappBlast = `*${businessName} ൽ നിന്ന് പ്രത്യേക സന്ദേശം* 🌴\n\nനമസ്കാരം! ${businessName}-ൽ നിന്ന് പ്രത്യേക ഓഫർ.\n\nഇന്ന്: *20% ഡിസ്കൗണ്ട്*! 🎁\n\nകോഡ്: *KERALA20* ⏳`;
+    bannerCopy = `${businessName} — മലയാളത്തിൽ നിങ്ങളുടെ ബിസിനസ്സിന്റെ ഏറ്റവും നല്ല കൂട്ടാളി! 🎨`;
+  } else if (lang === 'Punjabi') {
+    campaignTitle = `🎪 ${businessName} ਉਤਸਵ ਮੁਹਿੰਮ`;
+    instagramPost = `ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 🎉\n\n${businessName} ਤੁਹਾਡੇ ਲਈ ਲੈ ਕੇ ਆਇਆ ਹੈ ਇੱਕ ਕਮਾਲ ਦਾ ਤਜ਼ਰਬਾ। ਤੁਹਾਡੀ ਰੋਜ਼ਾਨਾ ਜ਼ਿੰਦਗੀ ਨੂੰ ਹੋਰ ਸੌਖਾ ਬਣਾਉਣ ਲਈ ਅਸੀਂ ਹਮੇਸ਼ਾ ਤਿਆਰ ਹਾਂ।\n\n✨ ਸਾਡੀਆਂ ਖਾਸੀਅਤਾਂ:\n👉 ਪੂਰੀ ਤਰ੍ਹਾਂ ਸਥਾਨਕ ਅਤੇ ਭਰੋਸੇਮੰਦ\n👉 ਉੱਚ ਗੁਣਵੱਤਾ ਅਤੇ ਸ਼ਾਨਦਾਰ ਸੇਵਾ\n\nਅੱਜ ਹੀ ਸੰਪਰਕ ਕਰੋ! 🔗\n\n#${businessName.replace(/\s+/g, '')} #ਪੰਜਾਬੀਕਾਰੋਬਾਰ #ਸਥਾਨਕਮਾਰਕੀਟਿੰਗ`;
+    whatsappBlast = `*${businessName} ਵੱਲੋਂ ਖਾਸ ਸੁਨੇਹਾ* 🎪\n\nਸਤ ਸ੍ਰੀ ਅਕਾਲ! ${businessName} ਨਾਲ ਆਪਣੇ ਕਾਰੋਬਾਰ ਨੂੰ ਨਵੀਆਂ ਉਚਾਈਆਂ ਤੇ ਲੈ ਜਾਓ।\n\nਅੱਜ: *20% ਖਾਸ ਛੋਟ*! 🎁\n\nਕੋਡ: *PUNJAB20* ⏳`;
+    bannerCopy = `${businessName} — ਪੰਜਾਬੀ ਵਿੱਚ ਤੁਹਾਡੇ ਕਾਰੋਬਾਰ ਦਾ ਸਭ ਤੋਂ ਵਧੀਆ ਸਾਥੀ! 🎨`;
   } else {
+    // Default: English
     campaignTitle = `🚀 The ${businessName} Launch Catalyst`;
     instagramPost = `Transforming the way you experience ${type}! 🌟\n\nAt ${businessName}, we're committed to delivering premium quality tailored to your needs. ${desc ? `"${desc}"` : 'Experience top-tier business solutions built for speed and reliability.'}\n\n✨ Why choose us?\n✅ Tailored specifically for ${type}s\n✅ Localized support & fast turnaround\n✅ Trusted by 12,000+ businesses\n\nClick the link in our bio to book your free consultation today! 🔗\n\n#${businessName.replace(/\s+/g, '')} #BusinessGrowth #MarketingSuccess #AetrixAI #ScaleUp`;
     whatsappBlast = `*Exclusive from ${businessName}* 🚀\n\nHi there! Ready to scale your ${type} marketing to the next level?\n\nGet *flat 20% off* on our campaign bundles today using code *GROW20*. \n\n👉 *Get Started:* https://${businessName.toLowerCase().replace(/\s+/g, '')}.in/offer\n\nReply to this message for any queries!`;
     bannerCopy = `Full 365-day marketing plan for ${businessName} generated instantly. 🎨`;
   }
+
 
   // Simulate generation delay for authentic UX
   await new Promise((resolve) => setTimeout(resolve, 1200));
