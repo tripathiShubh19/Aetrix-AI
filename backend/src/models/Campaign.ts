@@ -5,7 +5,7 @@ export interface ICampaign extends Document {
   businessName: string;
   businessType: string;
   description: string;
-  language: 'English' | 'Hinglish' | 'Hindi';
+  language: 'English' | 'Hinglish' | 'Hindi' | 'Bengali' | 'Marathi' | 'Telugu' | 'Tamil' | 'Gujarati' | 'Urdu' | 'Kannada' | 'Odia' | 'Malayalam' | 'Punjabi';
   campaignTitle: string;
   instagramPost: string;
   whatsappBlast: string;
@@ -36,7 +36,7 @@ const CampaignSchema = new Schema<ICampaign>(
     },
     language: {
       type: String,
-      enum: ['English', 'Hinglish', 'Hindi'],
+      enum: ['English', 'Hinglish', 'Hindi', 'Bengali', 'Marathi', 'Telugu', 'Tamil', 'Gujarati', 'Urdu', 'Kannada', 'Odia', 'Malayalam', 'Punjabi'],
       required: [true, 'Language is required'],
       default: 'English',
     },
