@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowRight, Languages, MessageCircle, Brain, Star, CheckCircle2, Menu, X } from "lucide-react";
+import { ArrowRight, Languages, MessageCircle, Brain, Star, CheckCircle2, Menu, X, Calendar, Share2, Shield, User, Rocket, Store, Briefcase, Layers, Laptop, Award, Utensils } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "./components/ui/dialog";
 import { Label } from "./components/ui/label";
 import { Input } from "./components/ui/input";
@@ -42,15 +42,15 @@ const TESTIMONIALS = [
   },
 ];
 
-const AUDIENCE_TAGS = [
-  "Solopreneurs",
-  "Startup Founders",
-  "Small Business Owners",
-  "Serviced Businesses",
-  "Marketing Agencies",
-  "Freelancers",
-  "Coaches & Creators",
-  "Restaurants",
+const AUDIENCE_CARDS = [
+  { title: "Solopreneurs", desc: "One-person armies automating daily marketing campaigns.", icon: User, color: "#3B82F6" },
+  { title: "Startup Founders", desc: "Deploying high-converting, omnichannel growth plans.", icon: Rocket, color: "#60A5FA" },
+  { title: "Small Business Owners", desc: "Scaling local store acquisition without high agency costs.", icon: Store, color: "#4ADE80" },
+  { title: "Serviced Businesses", desc: "Generating client pipelines with automated outreach.", icon: Briefcase, color: "#22C55E" },
+  { title: "Marketing Agencies", desc: "Drafting multiline content copy for accounts in seconds.", icon: Layers, color: "#A78BFA" },
+  { title: "Freelancers", desc: "Maintaining consistent social presences while handling execution.", icon: Laptop, color: "#818CF8" },
+  { title: "Coaches & Creators", desc: "Building personal brands and distributing programs.", icon: Award, color: "#F472B6" },
+  { title: "Restaurants", desc: "Running seasonal menus and discount blasts automatically.", icon: Utensils, color: "#FB923C" },
 ];
 
 export default function App() {
@@ -355,43 +355,6 @@ export default function App() {
                 {generatingCampaign ? "Generating Campaign..." : "Generate My Campaign 🚀"}
               </button>
             </div>
-
-            {/* WHO IT IS FOR */}
-            <div className="hero__who">
-              <div className="hero__who-divider">
-                <div className="hero__who-line" />
-                <span className="hero__who-label">WHO IT IS FOR</span>
-                <div className="hero__who-line" />
-              </div>
-
-              <p className="hero__who-text">
-                Generate 365 Days of Highly AIBharat<br />Marketing Content Today.
-              </p>
-
-              <div className="hero__who-cards">
-                {/* Local Language */}
-                <div className="hero__feature-mini hero__feature-mini--lang">
-                  <div className="hero__feature-mini-icon hero__feature-mini-icon--lang">
-                    <Languages size={16} color="#60A5FA" />
-                  </div>
-                  <div>
-                    <p className="hero__feature-mini-title">Local Language</p>
-                    <p className="hero__feature-mini-desc">Perform local language support with local language.</p>
-                  </div>
-                </div>
-
-                {/* WhatsApp Blast */}
-                <div className="hero__feature-mini hero__feature-mini--wa">
-                  <div className="hero__feature-mini-icon hero__feature-mini-icon--wa">
-                    <MessageCircle size={16} color="#4ADE80" />
-                  </div>
-                  <div>
-                    <p className="hero__feature-mini-title">WhatsApp Blast</p>
-                    <p className="hero__feature-mini-desc">AIBharat Business API automate blast sends.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* RIGHT: phone mockup */}
@@ -528,36 +491,91 @@ export default function App() {
             </div>
           </div>
         </div>
-      </section>
 
-      {/* ════════════════════════
-           FEATURES TIMELINE
-      ════════════════════════ */}
-      <section className="features-timeline container">
-        <div className="features-timeline__vertical">
-          {[
-            { n: "01", label: "Local Language", sub: "Language Support", icon: <Languages size={22} color="#60A5FA" />, bg: "rgba(37,99,235,0.15)" },
-            { n: "02", label: "WhatsApp Blast", sub: "Integrate local posters with WhatsApp blast.", icon: <MessageCircle size={22} color="#4ADE80" />, bg: "rgba(22,163,74,0.12)" },
-            { n: "03", label: "Instant Generation", sub: "Stream your full content plan live on screen.", icon: <Brain size={22} color="#A78BFA" />, bg: "rgba(139,92,246,0.15)" },
-          ].map((s, index, arr) => (
-            <div key={s.n} className="features-timeline__step-row">
-              <div className="features-timeline__step-left">
-                <div className="features-step__circle" style={{ background: s.bg }}>
-                  {s.icon}
-                </div>
-                {index < arr.length - 1 && <div className="features-timeline__connector-line" />}
+        {/* WHO IT IS FOR */}
+        <div className="hero__who">
+          <div className="hero__who-divider">
+            <div className="hero__who-line" />
+            <span className="hero__who-label">WHO IT IS FOR</span>
+            <div className="hero__who-line" />
+          </div>
+
+          <p className="hero__who-text">
+            Generate 365 Days of Highly AIBharat<br />Marketing Content Today.
+          </p>
+
+          <div className="hero__who-cards">
+            {/* 1. Local Language First */}
+            <div className="hero__feature-card hero__feature-card--blue">
+              <div className="hero__feature-card-icon hero__feature-card-icon--blue">
+                <Languages size={20} color="#60A5FA" />
               </div>
-              <div className="features-timeline__step-right">
-                <span className="features-timeline__step-num">{s.n}</span>
-                <h3 className="features-timeline__step-label">{s.label}</h3>
-                <p className="features-timeline__step-sub">{s.sub}</p>
-              </div>
+              <h4 className="hero__feature-card-title">Local Language First</h4>
+              <p className="hero__feature-card-desc">
+                Create marketing content in Hindi, Hinglish, Tamil, Bengali, Marathi, and 8+ regional languages. Speak to your customers in the exact language they use every day.
+              </p>
             </div>
-          ))}
+
+            {/* 2. WhatsApp Blast Automation */}
+            <div className="hero__feature-card hero__feature-card--green">
+              <div className="hero__feature-card-icon hero__feature-card-icon--green">
+                <MessageCircle size={20} color="#4ADE80" />
+              </div>
+              <h4 className="hero__feature-card-title">WhatsApp Blast Automation</h4>
+              <p className="hero__feature-card-desc">
+                Generate and schedule bulk WhatsApp campaigns instantly. Send personalized offers, text messages, and dynamic images directly to your customers' phones.
+              </p>
+            </div>
+
+            {/* 3. Instant Streaming Generation */}
+            <div className="hero__feature-card hero__feature-card--purple">
+              <div className="hero__feature-card-icon hero__feature-card-icon--purple">
+                <Brain size={20} color="#A78BFA" />
+              </div>
+              <h4 className="hero__feature-card-title">Instant Live Streaming</h4>
+              <p className="hero__feature-card-desc">
+                Watch your marketing blueprint generate live on your screen within seconds. Experience lightning-fast speed with zero loading or waiting time.
+              </p>
+            </div>
+
+            {/* 4. Zero-Hallucination Memory */}
+            <div className="hero__feature-card hero__feature-card--blue">
+              <div className="hero__feature-card-icon hero__feature-card-icon--blue">
+                <Shield size={20} color="#60A5FA" />
+              </div>
+              <h4 className="hero__feature-card-title">100% Safe Brand Memory</h4>
+              <p className="hero__feature-card-desc">
+                Aetrix locks your exact product list, details, and pricing from day one. The system never makes mistakes or generates wrong prices.
+              </p>
+            </div>
+
+            {/* 5. 365-Day Content Calendar */}
+            <div className="hero__feature-card hero__feature-card--green">
+              <div className="hero__feature-card-icon hero__feature-card-icon--green">
+                <Calendar size={20} color="#4ADE80" />
+              </div>
+              <h4 className="hero__feature-card-title">Full 365-Day Calendar</h4>
+              <p className="hero__feature-card-desc">
+                Get a complete year of marketing campaigns mapped out for you. All regional festivals, seasons, and product launches are automatically scheduled.
+              </p>
+            </div>
+
+            {/* 6. Multi-Channel Publishing */}
+            <div className="hero__feature-card hero__feature-card--purple">
+              <div className="hero__feature-card-icon hero__feature-card-icon--purple">
+                <Share2 size={20} color="#A78BFA" />
+              </div>
+              <h4 className="hero__feature-card-title">One-Click Multi-Channel Publish</h4>
+              <p className="hero__feature-card-desc">
+                Stop switching between different apps. Share your campaigns across WhatsApp, professional emails, and all your social media channels with just one click.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
+
       {/* Divider */}
-      <div className="section-divider container"><div className="section-divider__line" /></div>
+      <div className="section-divider"><div className="section-divider__line" /></div>
 
       {/* ════════════════════════
            HOW IT WORKS
@@ -613,41 +631,52 @@ export default function App() {
         </div>
       </section>
 
+      {/* Divider */}
+      <div className="section-divider"><div className="section-divider__line" /></div>
+
       {/* ════════════════════════
            TARGET AUDIENCE
       ════════════════════════ */}
       <section className="audience container">
-        <div className="glass-card" style={{ padding: "32px" }}>
-          <h2 className="audience__title">Who We Serve</h2>
-          <div className="audience__grid">
-            <div className="audience__column">
-              {AUDIENCE_TAGS.slice(0, 4).map((tag) => (
-                <div key={tag} className="audience__item-container">
-                  <span className="audience__item-text">{tag}</span>
+        <h2 className="audience__title">Who We Serve</h2>
+        <p className="audience__subtitle">
+          Designed specifically for builders, owners, and operators driving India's next digital wave.
+        </p>
+        <div className="audience__grid">
+          {AUDIENCE_CARDS.map((card) => {
+            const IconComponent = card.icon;
+            return (
+              <div key={card.title} className="audience__card">
+                <div className="audience__card-header">
+                  <div className="audience__card-icon-wrap" style={{ background: `rgba(255, 255, 255, 0.03)`, border: `1px solid rgba(255, 255, 255, 0.08)` }}>
+                    <IconComponent size={20} color={card.color} />
+                  </div>
+                  <h3 className="audience__card-title">{card.title}</h3>
                 </div>
-              ))}
-            </div>
-            <div className="audience__column">
-              {AUDIENCE_TAGS.slice(4).map((tag) => (
-                <div key={tag} className="audience__item-container">
-                  <span className="audience__item-text">{tag}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+                <p className="audience__card-desc">{card.desc}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
+
+      {/* Divider */}
+      <div className="section-divider"><div className="section-divider__line" /></div>
 
       {/* ════════════════════════
            TESTIMONIALS
       ════════════════════════ */}
       <section className="testimonials container">
+        <h2 className="testimonials__title">Loved by Growth-Focused Founders</h2>
+        <p className="testimonials__subtitle">
+          See how Indian entrepreneurs are automating their campaigns and reclaiming hours of time.
+        </p>
         <div className="testimonials__grid">
           {TESTIMONIALS.map((t) => (
             <div key={t.name} className="glass-card testimonial-card">
               <div className="testimonial-card__stars">
                 {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={13} fill="#FBBF24" stroke="none" />
+                  <Star key={i} size={14} fill="#F59E0B" stroke="none" />
                 ))}
               </div>
               <p className="testimonial-card__text">&ldquo;{t.text}&rdquo;</p>
@@ -656,7 +685,7 @@ export default function App() {
                   {t.name.charAt(0)}
                 </div>
                 <div>
-                  <p className="testimonial-card__name">{t.name}</p>
+                  <h4 className="testimonial-card__name">{t.name}</h4>
                   <p className="testimonial-card__handle">{t.handle}</p>
                 </div>
               </div>
@@ -716,7 +745,7 @@ export default function App() {
           <div className="footer__single-line">
             {/* Left Column: Copyright */}
             <span className="footer__copyright">© 2025 AIBharat. All rights reserved.</span>
-            
+
             {/* Center Column: Links */}
             <div className="footer__single-line-links">
               <a href="#" className="footer__link">Contact</a>
@@ -725,7 +754,7 @@ export default function App() {
               <span className="footer__link-separator">•</span>
               <a href="#" className="footer__link">Terms of Service</a>
             </div>
-            
+
             {/* Right Column: Badges */}
             <div className="footer__badges-row">
               {["SOC 2 Compliant", "ISO 27001", "Made in India 🇮🇳"].map((badge) => (
@@ -852,9 +881,8 @@ export default function App() {
                 ].map((option) => (
                   <label
                     key={option}
-                    className={`waitlist-form__looking-chip ${
-                      waitlistLookingFor.includes(option) ? "waitlist-form__looking-chip--active" : ""
-                    }`}
+                    className={`waitlist-form__looking-chip ${waitlistLookingFor.includes(option) ? "waitlist-form__looking-chip--active" : ""
+                      }`}
                   >
                     <input
                       type="checkbox"
@@ -873,14 +901,14 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <DialogFooter style={{ marginTop: 8 }}>
+             <DialogFooter style={{ marginTop: 16, width: "100%" }}>
               <button
                 type="submit"
                 disabled={submittingWaitlist}
                 className="btn-primary btn-primary--lg"
-                style={{ width: "100%" }}
+                style={{ width: "100%", display: "flex", justifyContent: "center", alignItems: "center" }}
               >
-                {submittingWaitlist ? "Joining..." : "Join the waitlist"} <ArrowRight size={15} />
+                {submittingWaitlist ? "Submitting..." : "Submit Details"}
               </button>
             </DialogFooter>
           </form>
