@@ -6,6 +6,10 @@ import { Input } from "./components/ui/input";
 import { Button } from "./components/ui/button";
 import { Toaster, toast } from "sonner";
 
+// Resolves to the deployed backend URL in production (set VITE_API_URL in your host's env vars).
+// Falls back to "" (empty string) in dev so Vite's proxy handles /api/* normally.
+const API_BASE = import.meta.env.VITE_API_URL ?? "";
+
 type Lang = "English" | "Hinglish" | "Hindi" | "Bengali" | "Marathi" | "Telugu" | "Tamil" | "Gujarati" | "Urdu" | "Kannada" | "Odia" | "Malayalam" | "Punjabi";
 
 const DEMO_CONTENT: Record<Lang, { msg1: string; msg2: string; banner: string; items: string[] }> = {
@@ -86,7 +90,7 @@ export default function App() {
 
   // Fetch count on mount
   useEffect(() => {
-    fetch("/api/waitlist/count")
+    fetch(`${API_BASE}/api/waitlist/count`)
       .then((res) => res.json())
       .then((data) => {
         if (data.count) {
@@ -110,7 +114,7 @@ export default function App() {
     e.preventDefault();
     setSubmittingWaitlist(true);
     try {
-      const res = await fetch("/api/waitlist", {
+      const res = await fetch(`${API_BASE}/api/waitlist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -129,7 +133,7 @@ export default function App() {
       }
       toast.success(`Welcome aboard, ${waitlistName}! Check your email soon.`);
       // Refresh count
-      const countRes = await fetch("/api/waitlist/count");
+      const countRes = await fetch(`${API_BASE}/api/waitlist/count`);
       const countData = await countRes.json();
       if (countData.count) {
         setTotalWaitlistCount(countData.count);
@@ -156,7 +160,7 @@ export default function App() {
     }
     setGeneratingCampaign(true);
     try {
-      const res = await fetch("/api/campaign/generate", {
+      const res = await fetch(`${API_BASE}/api/campaign/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

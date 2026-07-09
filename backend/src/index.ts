@@ -3,12 +3,18 @@ import cors from 'cors';
 import { connectDB } from './config/db.js';
 import Waitlist from './models/Waitlist.js';
 import Campaign from './models/Campaign.js';
-import adminRouter from './routes/admin.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+// Allow the deployed frontend origin; falls back to * (all) in development.
+const corsOptions = {
+  origin: process.env.FRONTEND_URL ? process.env.FRONTEND_URL.split(',') : '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'x-admin-key'],
+};
+app.use(cors(corsOptions));
+
 app.use(express.json());
 
 // ── Logger middleware ──────────────────────────────────────────────────────────
@@ -17,8 +23,6 @@ app.use((req, _res, next) => {
   next();
 });
 
-// ── Admin routes ───────────────────────────────────────────────────────────────
-app.use('/api/admin', adminRouter);
 
 // ── 1. Waitlist Registration ───────────────────────────────────────────────────
 app.post('/api/waitlist', async (req, res) => {

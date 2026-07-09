@@ -1,5 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 
+// Resolves to the deployed backend URL in production (set VITE_API_URL in your host's env vars).
+const API_BASE = import.meta.env.VITE_API_URL ?? "";
+
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface WaitlistEntry {
   _id: string;
@@ -97,7 +100,7 @@ export default function AdminPanel() {
     if (!silent) setLoggingIn(true);
     setLoginError("");
     try {
-      const res = await fetch("/api/admin/login", {
+      const res = await fetch(`${API_BASE}/api/admin/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ key }),
@@ -127,7 +130,7 @@ export default function AdminPanel() {
 
   // ── API helpers ──────────────────────────────────────────────────────────────
   const apiFetch = useCallback((path: string) =>
-    fetch(path, { headers: { "x-admin-key": adminKey } }),
+    fetch(`${API_BASE}${path}`, { headers: { "x-admin-key": adminKey } }),
     [adminKey]
   );
 
