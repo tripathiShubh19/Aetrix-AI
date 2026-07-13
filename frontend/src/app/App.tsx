@@ -40,6 +40,11 @@ const TESTIMONIALS = [
     handle: "@aditya_ceo",
     text: "AIBharat has replaced our entire 3-person content team. The smart memory knows our brand voice so well, it feels like a real team member who never forgets.",
   },
+  {
+    name: "Karan Malhotra",
+    handle: "@karan_founder",
+    text: "Creating regional festival campaigns used to take us a week. Now we just select our language and generate custom-branded assets for our retail store instantly.",
+  },
 ];
 
 const AUDIENCE_CARDS = [
@@ -123,17 +128,39 @@ export default function App() {
           language: waitlistLang
         })
       });
-      const data = await res.json();
+      
+      let data: any = {};
+      const contentType = res.headers.get("content-type");
+      if (contentType && contentType.includes("application/json")) {
+        try {
+          data = await res.json();
+        } catch (e) {
+          console.error("Error parsing JSON:", e);
+        }
+      }
+
       if (!res.ok) {
-        throw new Error(data.error || "Failed to join waitlist.");
+        throw new Error(data.error || `Server responded with status ${res.status}. Please make sure the backend server is running.`);
       }
+
       toast.success(`Welcome aboard, ${waitlistName}! Check your email soon.`);
+      
       // Refresh count
-      const countRes = await fetch("/api/waitlist/count");
-      const countData = await countRes.json();
-      if (countData.count) {
-        setTotalWaitlistCount(countData.count);
+      try {
+        const countRes = await fetch("/api/waitlist/count");
+        if (countRes.ok) {
+          const countContentType = countRes.headers.get("content-type");
+          if (countContentType && countContentType.includes("application/json")) {
+            const countData = await countRes.json();
+            if (countData.count) {
+              setTotalWaitlistCount(countData.count);
+            }
+          }
+        }
+      } catch (countErr) {
+        console.error("Error updating waitlist count:", countErr);
       }
+
       // Reset form & close
       setWaitlistName("");
       setWaitlistEmail("");
@@ -142,7 +169,7 @@ export default function App() {
       setWaitlistLookingFor([]);
       setWaitlistOpen(false);
     } catch (err: any) {
-      toast.error(err.message || "Something went wrong.");
+      toast.error(err.message || "Failed to submit. Please check if the server is running.");
     } finally {
       setSubmittingWaitlist(false);
     }

@@ -1263,7 +1263,7 @@
 
 .testimonials__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   max-width: 1200px;
   margin: 0 auto;
@@ -1355,8 +1355,39 @@
   }
 
   .testimonials__grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .testimonial-card {
+    padding: 16px 12px;
+    gap: 12px;
+    border-radius: 12px;
+  }
+
+  .testimonial-card__text {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .testimonial-card__footer {
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  .testimonial-card__avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .testimonial-card__name {
+    font-size: 11px;
+  }
+
+  .testimonial-card__handle {
+    font-size: 9px;
+    margin-top: 2px;
   }
 }
 

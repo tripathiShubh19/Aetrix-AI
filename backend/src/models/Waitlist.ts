@@ -4,6 +4,9 @@ import mongoose, { Schema, Document, Model } from 'mongoose';
 export interface IWaitlist extends Document {
   name: string;
   email: string;
+  phone?: string;
+  companyName?: string;
+  lookingFor?: string[];
   businessType: string;
   language: string;
   createdAt: Date;
@@ -26,6 +29,20 @@ const WaitlistSchema = new Schema<IWaitlist>(
       lowercase: true,
       trim: true,
       match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'Please enter a valid email address'],
+    },
+    phone: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    companyName: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    lookingFor: {
+      type: [String],
+      default: [],
     },
     businessType: {
       type: String,

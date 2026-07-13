@@ -22,7 +22,7 @@ app.use('/api/admin', adminRouter);
 
 // ── 1. Waitlist Registration ───────────────────────────────────────────────────
 app.post('/api/waitlist', async (req, res) => {
-  const { name, email, businessType, language } = req.body;
+  const { name, email, phone, companyName, lookingFor, businessType, language } = req.body;
 
   if (!name || !email) {
     return res.status(400).json({ error: 'Name and email are required fields.' });
@@ -43,6 +43,9 @@ app.post('/api/waitlist', async (req, res) => {
     const entry = await Waitlist.create({
       name: name.trim(),
       email: email.toLowerCase().trim(),
+      phone: phone ? phone.trim() : '',
+      companyName: companyName ? companyName.trim() : '',
+      lookingFor: lookingFor || [],
       businessType: businessType || 'Not Specified',
       language: language || 'English',
     });
